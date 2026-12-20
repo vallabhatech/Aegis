@@ -1,0 +1,30 @@
+name: Aegis CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --global pnpm@10.11.0
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - name: Smoke test
+        run: |
+          pnpm start > /tmp/aegis.log 2>&1 &
+          trap 'cat /tmp/aegis.log; kill $! || true' EXIT
+          curl --fail --retry 20 --retry-connrefused --retry-delay 2 http://localhost:3000/ -o /tmp/aegis.html
+          grep -q Aegis /tmp/aegis.html
