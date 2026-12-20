@@ -24,8 +24,8 @@ export default function Home() {
                 <AlertCircle className="w-6 h-6 text-white" />
               </div>
               <div>
-                <h1 className="text-3xl font-bold">Emergency Alert System</h1>
-                <p className="text-sm text-muted-foreground">AI-powered real-time crime detection</p>
+                <h1 className="text-3xl font-bold">Aegis</h1>
+                <p className="text-sm text-muted-foreground">Incident classification and simulated alerts</p>
               </div>
             </div>
             <div className="flex gap-2">
