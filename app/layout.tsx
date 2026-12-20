@@ -8,7 +8,7 @@ const _geist = Geist({ subsets: ["latin"] })
 const _geistMono = Geist_Mono({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "Emergency Alert System",
+  title: "Aegis",
   description: "Demonstration of crime reporting and simulated emergency alerts",
   generator: "v0.app",
 }
