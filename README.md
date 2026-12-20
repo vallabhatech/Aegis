@@ -1,6 +1,6 @@
-# AI-Powered Real-Time Crime Detection and Emergency Alert System
+# Aegis — Crime Alert System
 
-A production-ready emergency alert platform that detects crimes in real-time, alerts nearby responders via SMS/email/voice, and maps active incidents using live GPS tracking.
+A demonstration of incident classification and simulated emergency alerts. Not an emergency service. Do not submit real personal information.
 
 ## Features
 
@@ -26,16 +26,16 @@ A production-ready emergency alert platform that detects crimes in real-time, al
 
 ### Prerequisites
 
-- Node.js 18+
+- Node.js 22+
 - Groq API key (free tier available at https://console.groq.com)
 
 ### Installation
 
 \`\`\`bash
 # Clone and install
-git clone <repo-url>
-cd crime-alert-system
-npm install
+git clone https://github.com/vallabhatech/Aegis.git
+cd Aegis
+pnpm install --frozen-lockfile
 
 # Copy environment template
 cp .env.example .env.local
@@ -47,7 +47,7 @@ cp .env.example .env.local
 ### Local Development
 
 \`\`\`bash
-npm run dev
+pnpm dev
 \`\`\`
 
 Visit `http://localhost:3000` and toggle between **User** and **Admin** roles.
@@ -275,3 +275,7 @@ For issues or questions:
 - Open an issue on GitHub
 - Email: support@emergencyalert.com
 - Documentation: https://docs.emergencyalert.com
+
+## CI/CD
+
+GitHub Actions verifies frozen-lockfile installation and the Next.js build on pushes and pull requests. Vercel Git integration handles production deployments from main and branch previews independently. CI is not a release gate unless required deployment checks are configured.
